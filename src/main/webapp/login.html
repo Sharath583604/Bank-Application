@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Cupcake Capital</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #18222c;
+            --navy-dark: #19232b;
+            --light-blue: #e6ecf2;
+            --white: #fff;
+            --shadow: 0 2px 12px rgba(24,34,44,0.08);
+            --radius: 16px;
+        }
+        html, body {
+            height: 100%;
+        }
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: var(--light-blue);
+            margin: 0;
+            padding: 0;
+            color: var(--navy-dark);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar {
+            background: #101a23;
+            color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            height: 64px;
+        }
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--light-blue);
+        }
+        .navbar .logo img {
+            width: 38px;
+            margin-right: 10px;
+        }
+        .main-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: var(--white);
+            max-width: 400px;
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 36px 32px 32px 32px;
+            margin: 40px 0;
+        }
+        h2 {
+            color: var(--navy);
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--navy-dark);
+            font-weight: 500;
+        }
+        input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 18px;
+            border: 1px solid var(--light-blue);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: var(--light-blue);
+            box-sizing: border-box;
+        }
+        .btn-login {
+            width: 100%;
+            background: var(--navy);
+            color: var(--light-blue);
+            border: none;
+            border-radius: 8px;
+            padding: 14px 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 12px;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-login:hover {
+            background: var(--light-blue);
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+        .signup-link {
+            display: block;
+            text-align: center;
+            margin-top: 18px;
+            color: var(--navy);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .signup-link:hover {
+            text-decoration: underline;
+        }
+        .navbar nav a {
+            color: var(--light-blue);
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+        .navbar nav a:hover {
+            color: var(--white);
+        }
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 18px;
+            color: var(--navy);
+            background: var(--light-blue);
+            border: 1px solid var(--navy);
+            border-radius: 6px;
+            padding: 6px 18px;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background 0.2s, color 0.2s;
+        }
+        .back-btn:hover {
+            background: var(--navy);
+            color: var(--light-blue);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="img/cupcake-logo.png" alt="Cupcake Capital Logo" />
+            Cupcake Capital
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="signup">Create Account</a>
+        </nav>
+    </div>
+    <div class="main-content">
+        <div class="container">
+            <a href="index.html" class="back-btn">&larr; Back</a>
+            <h2>Login to Your Account</h2>
+            <form action="log" method="post">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email address" />
+                <label for="password">Password</label>
+                <input type="password" id="password" name="pass" required placeholder="Enter your password" />
+                <button class="btn-login" type="submit">Login</button>
+            </form>
+            <a href="signup" class="signup-link">Don't have an account? Sign up</a>
+        </div>
+    </div>
+</body>
+</html> 

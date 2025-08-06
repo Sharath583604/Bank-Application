@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cupcake Capital - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #18222c;
+            --navy-dark: #19232b;
+            --light-blue: #e6ecf2;
+            --white: #fff;
+            --shadow: 0 2px 12px rgba(24,34,44,0.08);
+            --radius: 16px;
+            --accent: #e6ecf2;
+        }
+        body {
+            font-family: 'Roboto', Arial, sans-serif;
+            background: var(--light-blue);
+            margin: 0;
+            padding: 0;
+            color: var(--navy-dark);
+        }
+        .navbar {
+            background: #101a23;
+            color: var(--light-blue);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            height: 64px;
+        }
+        .navbar .logo {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--light-blue);
+        }
+        .navbar .logo img {
+            width: 38px;
+            margin-right: 10px;
+        }
+        .navbar nav a {
+            color: var(--light-blue);
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: color 0.2s;
+        }
+        .navbar nav a:hover {
+            color: var(--white);
+        }
+        .hero {
+            background: var(--light-blue);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 0 32px 0;
+        }
+        .hero-content {
+            max-width: 480px;
+            margin-right: 40px;
+        }
+        .hero-content h1 {
+            color: var(--navy);
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+        .hero-content p {
+            color: var(--navy-dark);
+            font-size: 1.2rem;
+            margin-bottom: 32px;
+        }
+        .hero-content .btn {
+            min-width: 140px;
+            padding: 14px 0;
+            margin-right: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn-login {
+            background: var(--navy);
+            color: var(--light-blue);
+        }
+        .btn-login:hover {
+            background: var(--light-blue);
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+        .btn-create {
+            background: var(--white);
+            color: var(--navy);
+            border: 2px solid var(--navy);
+        }
+        .btn-create:hover {
+            background: var(--navy);
+            color: var(--light-blue);
+        }
+        .hero-img {
+            background: var(--white);
+            padding: 16px;
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            width: 180px;
+            max-width: 90vw;
+        }
+        .card-section {
+            background: var(--white);
+            color: var(--navy-dark);
+            max-width: 1000px;
+            margin: 40px auto 0 auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 32px 24px 28px 24px;
+        }
+        .card-section h2 {
+            color: var(--navy);
+            margin-bottom: 16px;
+            font-size: 1.6rem;
+            text-align: center;
+        }
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 18px;
+        }
+        .feature {
+            flex: 1 1 220px;
+            max-width: 300px;
+            text-align: center;
+            background: var(--accent);
+            border-radius: 12px;
+            padding: 18px 14px;
+            box-shadow: var(--shadow);
+        }
+        .feature img {
+            width: 54px;
+            margin-bottom: 12px;
+        }
+        .feature h3 {
+            color: var(--navy);
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        .feature p {
+            color: var(--navy-dark);
+            font-size: 1rem;
+        }
+        .why-choose-list, .testimonials-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 32px;
+            margin-top: 18px;
+        }
+        .why-choose-item, .testimonial {
+            flex: 1 1 220px;
+            max-width: 260px;
+            background: var(--accent);
+            border-radius: 12px;
+            padding: 18px 14px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+        .why-choose-item img {
+            width: 40px;
+            margin-bottom: 10px;
+        }
+        .why-choose-item h4 {
+            color: var(--navy);
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+        .why-choose-item p {
+            color: var(--navy-dark);
+            font-size: 0.98rem;
+        }
+        .testimonial {
+            font-style: italic;
+            color: var(--navy-dark);
+        }
+        .testimonial .author {
+            margin-top: 10px;
+            font-weight: 700;
+            color: var(--navy);
+            font-style: normal;
+        }
+        .ceo-section {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            flex-wrap: wrap;
+            background: var(--white);
+            color: var(--navy-dark);
+            max-width: 700px;
+            margin: 40px auto 0 auto;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 32px 24px 28px 24px;
+        }
+        .ceo-section img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(24,34,44,0.10);
+        }
+        .ceo-section h2 {
+            color: var(--navy);
+            margin-bottom: 8px;
+            font-size: 1.4rem;
+        }
+        .ceo-section .author {
+            color: var(--navy);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .ceo-section p {
+            color: var(--navy-dark);
+            font-size: 1.08rem;
+            margin: 0;
+        }
+        footer {
+            background: var(--navy);
+            color: var(--light-blue);
+            text-align: center;
+            padding: 18px 0 12px 0;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+        }
+        @media (max-width: 900px) {
+            .hero {
+                flex-direction: column;
+                gap: 32px;
+                padding: 32px 0;
+            }
+            .hero-content {
+                margin-right: 0;
+                text-align: center;
+            }
+            .hero-img {
+                margin: 0 auto;
+            }
+            .features, .why-choose-list, .testimonials-list {
+                flex-direction: column;
+                gap: 18px;
+            }
+        }
+        @media (max-width: 600px) {
+            .navbar {
+                flex-direction: column;
+                height: auto;
+                padding: 12px 8px;
+            }
+            .features {
+                flex-direction: column;
+                gap: 18px;
+                padding: 18px 4px 12px 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">
+            <img src="img/cupcake-logo.png" alt="Cupcake Capital Logo" />
+            Cupcake Capital
+        </div>
+        <nav>
+            <a href="#">Home</a>
+            <a href="login">Login</a>
+            <a href="signup">Create Account</a>
+            <a href="admin.jsp">Admin</a>
+        </nav>
+    </div>
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Cupcake Capital</h1>
+            <p>Experience secure, modern, and convenient banking. Join us today and take control of your financial future.</p>
+            <a href="login"><button class="btn btn-login" type="button">Login</button></a>
+            <a href="signup"><button class="btn btn-create" type="button">Create Account</button></a>
+        </div>
+        <img src="img/cup.png" alt="Cupcake Capital Logo" class="hero-img" />
+    </section>
+    <section class="card-section">
+        <h2>Our Features</h2>
+        <div class="features">
+            <div class="feature">
+                <img src="https://img.icons8.com/ios-filled/100/18222c/lock-2.png" alt="Secure Banking" />
+                <h3>Secure Banking</h3>
+                <p>Advanced encryption and security protocols to keep your money safe.</p>
+            </div>
+            <div class="feature">
+                <img src="https://img.icons8.com/ios-filled/100/18222c/clock--v1.png" alt="24/7 Support" />
+                <h3>24/7 Support</h3>
+                <p>Our team is always available to help you with your banking needs.</p>
+            </div>
+            <div class="feature">
+                <img src="https://img.icons8.com/ios-filled/100/18222c/add-user-group-man-man.png" alt="Easy Account Opening" />
+                <h3>Easy Account Opening</h3>
+                <p>Open an account online in minutes with a simple, paperless process.</p>
+            </div>
+        </div>
+    </section>
+    <section class="card-section">
+        <h2>About Us</h2>
+        <p style="text-align:center;">Cupcake Capital is committed to providing innovative, secure, and customer-focused banking solutions. With decades of experience, we empower individuals and businesses to achieve their financial goals through trust, technology, and transparency.</p>
+    </section>
+    <section class="card-section">
+        <h2>Why Choose Us?</h2>
+        <div class="why-choose-list">
+            <div class="why-choose-item">
+                <img src="https://img.icons8.com/ios-filled/50/18222c/low-price.png" alt="Low Fees" />
+                <h4>Low Fees</h4>
+                <p>Enjoy competitive rates and minimal fees on all our products and services.</p>
+            </div>
+            <div class="why-choose-item">
+                <img src="https://img.icons8.com/ios-filled/50/18222c/smartphone-tablet.png" alt="Digital First" />
+                <h4>Digital First</h4>
+                <p>Bank anytime, anywhere with our easy-to-use mobile and online platforms.</p>
+            </div>
+            <div class="why-choose-item">
+                <img src="https://img.icons8.com/ios-filled/50/18222c/handshake.png" alt="Community Focus" />
+                <h4>Community Focus</h4>
+                <p>We invest in our communities and support local growth and development.</p>
+            </div>
+        </div>
+    </section>
+    <section class="card-section">
+        <h2>What Our Customers Say</h2>
+        <div class="testimonials-list">
+            <div class="testimonial">
+                "Cupcake Capital made opening my first account so easy! Their app is fantastic."
+                <div class="author">– Priya S.</div>
+            </div>
+            <div class="testimonial">
+                "I love the 24/7 support. I always get help when I need it."
+                <div class="author">– John D.</div>
+            </div>
+            <div class="testimonial">
+                "Their low fees and community programs make a real difference."
+                <div class="author">– Amina R.</div>
+            </div>
+        </div>
+    </section>
+    <section class="ceo-section">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="CEO Photo" />
+        <div>
+            <h2>A Message from Our CEO</h2>
+            <div class="author">Mr. Sharath Jogi</div>
+            <div>Chief Executive Officer</div>
+            <p>“At Cupcake Capital, our mission is to empower every customer with secure, innovative, and accessible banking. Thank you for trusting us with your financial journey.”</p>
+        </div>
+    </section>
+    <footer>
+        &copy; 2025 Cupcake Capital. All rights reserved.
+    </footer>
+</body>
+</html> 
